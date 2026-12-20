@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>The Collection · LCK Productions — Tools Made to Be Used</title>
+  <meta name="description" content="Faith-inspired digital tools: planners, journals, trackers, guides, and landing pages designed to help you stay rooted in faith while building habits that support it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #f4efe6;
+      --bg-raised: #faf6ee;
+      --ink: #1a1712;
+      --ink-soft: #5c5344;
+      --ink-faint: #8a806c;
+      --gold: #8a6d2f;
+      --gold-bright: #6b521f;
+      --gold-dim: #b59a63;
+      --rule: rgba(138, 109, 47, 0.28);
+      --rule-faint: rgba(26, 23, 18, 0.1);
+      --serif: 'Cormorant Garamond', 'Times New Roman', serif;
+      --sans: 'Inter', system-ui, sans-serif;
+      --shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-weight: 300;
+      line-height: 1.85;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* FIXED DIGITAL-OBJECT PATTERN — FADED FOR TEXT READABILITY */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-color: var(--bg);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'%3E%3Cg fill='none' stroke='%238a6d2f' stroke-opacity='0.055' stroke-width='1.1'%3E%3Crect x='18' y='18' width='52' height='52' rx='10'/%3E%3Cpath d='M32 32 H56 M32 44 H56 M32 56 H46'/%3E%3Crect x='118' y='18' width='44' height='52' rx='6'/%3E%3Cpath d='M129 30 H151 M129 40 H151 M129 50 H143'/%3E%3Cpath d='M210 24 L226 42 L242 24'/%3E%3Cpath d='M214 42 H238 M218 52 H234'/%3E%3Ccircle cx='44' cy='140' r='22'/%3E%3Ccircle cx='44' cy='140' r='10'/%3E%3Cpath d='M66 128 H86 M66 138 H78'/%3E%3Cpath d='M118 122 L138 140 L118 158'/%3E%3Cpath d='M146 122 L126 140 L146 158'/%3E%3Cpath d='M202 118 H250 V166 H202 Z'/%3E%3Cpath d='M214 130 H238 M214 142 H230'/%3E%3Cpath d='M26 200 H74 V240 H26 Z'/%3E%3Cpath d='M38 212 H62 M38 224 H54'/%3E%3Cpath d='M118 200 C132 192 146 192 160 200 C146 208 132 208 118 200 Z'/%3E%3Cpath d='M139 200 V232'/%3E%3Crect x='204' y='200' width='46' height='40' rx='8'/%3E%3Ccircle cx='220' cy='220' r='6'/%3E%3Cpath d='M230 214 H242 M230 224 H242'/%3E%3C/g%3E%3Cg fill='%238a6d2f' fill-opacity='0.045'%3E%3Ctext x='140' y='80' text-anchor='middle' font-family='Georgia,serif' font-size='9' font-style='italic' letter-spacing='2'%3EDIGITAL OBJECTS%3C/text%3E%3Ctext x='140' y='268' text-anchor='middle' font-family='Georgia,serif' font-size='9' font-style='italic' letter-spacing='2'%3ECREATE · SELL · SCALE%3C/text%3E%3Ctext x='226' y='188' text-anchor='middle' font-family='Georgia,serif' font-size='8' font-style='italic' letter-spacing='1.5'%3EPDF · FIGMA · HTML%3C/text%3E%3Ctext x='86' y='188' text-anchor='middle' font-family='Georgia,serif' font-size='8' font-style='italic' letter-spacing='1.5'%3EINSTANT DELIVERY%3C/text%3E%3C/g%3E%3Cg fill='%238a6d2f' fill-opacity='0.06'%3E%3Ccircle cx='44' cy='44' r='1.5'/%3E%3Ccircle cx='140' cy='44' r='1.5'/%3E%3Ccircle cx='226' cy='44' r='1.5'/%3E%3Ccircle cx='226' cy='140' r='1.5'/%3E%3Ccircle cx='44' cy='220' r='1.5'/%3E%3Ccircle cx='226' cy='220' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 280px 280px;
+      background-repeat: repeat;
+      background-position: center;
+      background-attachment: fixed;
+      opacity: 0.9;
+    }
+
+    .page-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1240px;
+      padding: 0 clamp(1.25rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* MASTHEAD / NAV */
+    .masthead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .monogram {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      text-decoration: none;
+      color: var(--ink);
+    }
+    .monogram-mark { width: 44px; height: 44px; flex: 0 0 auto; }
+    .monogram-word { display: flex; flex-direction: column; line-height: 1; }
+    .monogram-word .name {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.05rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .monogram-word .est {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 0.35rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-soft);
+      transition: color 0.3s;
+      border-bottom: 1px solid transparent;
+      padding-bottom: 0.25rem;
+    }
+    .nav-links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
+    .nav-links a.active { color: var(--gold); border-bottom-color: var(--gold); }
+
+    /* BLOG HERO */
+    .blog-hero {
+      padding: clamp(3.5rem, 8vw, 6rem) 0 clamp(2rem, 5vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .blog-hero .kicker {
+      font-family: var(--sans);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.45em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.75rem;
+    }
+    .blog-hero h1 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2.75rem, 7vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+      margin-bottom: 1.5rem;
+    }
+    .blog-hero h1 em { font-style: italic; font-weight: 300; color: var(--gold-bright); }
+    .blog-hero .standfirst {
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+      font-weight: 300;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 62ch;
+    }
+    .blog-hero .byline {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule-faint);
+    }
+
+    .hairline-center {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin: 3rem 0;
+    }
+    .hairline-center::before,
+    .hairline-center::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--rule);
+    }
+    .hairline-center .diamond {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+    }
+
+    /* ARTICLE PROSE — WIDE */
+    .article {
+      max-width: 1080px;
+      margin: 0 auto;
+      width: 100%;
+      padding: 0 clamp(0.5rem, 2vw, 1.5rem);
+    }
+    .article p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--ink-soft);
+      margin-bottom: 1.9rem;
+    }
+    .article p strong { color: var(--ink); font-weight: 500; }
+    .article p em { font-style: italic; color: var(--gold-bright); }
+
+    .article h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 3.5rem 0 1.25rem;
+      letter-spacing: -0.01em;
+    }
+    .article h2 em { font-style: italic; color: var(--gold-bright); }
+
+    .article h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.55rem;
+      line-height: 1.25;
+      color: var(--ink);
+      margin: 2.5rem 0 0.75rem;
+    }
+
+    .article blockquote {
+      margin: 2.5rem 0;
+      padding: 2rem 2.5rem;
+      border-left: 2px solid var(--gold);
+      background: var(--bg-raised);
+      border-radius: 0 1.25rem 1.25rem 0;
+    }
+    .article blockquote p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+      line-height: 1.5;
+      color: var(--ink);
+      margin: 0;
+    }
+    .article blockquote cite {
+      display: block;
+      font-family: var(--sans);
+      font-style: normal;
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 1.25rem;
+    }
+
+    .article ul {
+      list-style: none;
+      margin: 0 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .article ul li {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      padding-left: 1.75rem;
+      position: relative;
+    }
+    .article ul li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.7em;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      transform: rotate(45deg);
+    }
+    .article ul li strong { color: var(--ink); font-weight: 500; }
+
+    /* BENTO PRODUCT GRID */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: minmax(200px, auto);
+      gap: 1.25rem;
+      margin: 2.5rem 0 3rem;
+    }
+    .bento-card {
+      border-radius: 1.5rem;
+      padding: 2rem;
+      background: var(--bg-raised);
+      border: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease;
+    }
+    .bento-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold-dim);
+      box-shadow: var(--shadow);
+    }
+    .bento-card--wide { grid-column: span 2; }
+    .bento-card--tall { grid-row: span 2; }
+    .bento-card--gold {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-bright) 100%);
+      border-color: var(--gold);
+    }
+    .bento-card--gold .label,
+    .bento-card--gold h3,
+    .bento-card--gold p,
+    .bento-card--gold .meta { color: var(--bg); }
+    .bento-card--dark {
+      background: #12100e;
+      border-color: rgba(201, 169, 97, 0.3);
+    }
+    .bento-card--dark .label { color: var(--gold-bright); }
+    .bento-card--dark h3 { color: #e8e2d6; }
+    .bento-card--dark p { color: #a39b8b; }
+    .bento-card--dark .meta { color: var(--gold-bright); }
+
+    .bento-card .label {
+      font-family: var(--sans);
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .bento-card h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.4rem;
+      line-height: 1.2;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .bento-card p {
+      font-size: 0.9rem;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      flex: 1;
+      margin: 0;
+    }
+    .bento-card .meta {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--rule-faint);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* CALLOUT */
+    .callout {
+      margin: 2.5rem 0;
+      padding: 3rem 2.5rem;
+      border: 1px solid var(--rule);
+      border-radius: 1.5rem;
+      background: linear-gradient(180deg, var(--bg-raised) 0%, var(--bg) 100%);
+      text-align: center;
+    }
+    .callout p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+      line-height: 1.55;
+      color: var(--ink);
+      font-weight: 300;
+      margin: 0;
+    }
+
+    /* INLINE CTA CARD */
+    .inline-cta {
+      margin: 3.5rem 0;
+      padding: 2.5rem;
+      border: 1px solid var(--gold);
+      border-radius: 1.5rem;
+      background: var(--bg-raised);
+      text-align: center;
+    }
+    .inline-cta .label {
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .inline-cta h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 1.6rem;
+      line-height: 1.2;
+      margin-bottom: 1.5rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 1.2rem 2.5rem;
+      border-radius: 0;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      border: 1px solid var(--gold);
+      background: var(--gold);
+      color: var(--bg);
+    }
+    .btn:hover { background: var(--gold-bright); border-color: var(--gold-bright); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      margin-top: 4rem;
+      padding: 3rem 0;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+      width: 100%;
+    }
+    .footer-word {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 0.5rem;
+    }
+    .footer-tag {
+      font-family: var(--sans);
+      font-size: 0.65rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--ink-faint);
+      margin-bottom: 2rem;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+      margin: 0 auto 0.5rem;
+      max-width: 50ch;
+    }
+    footer a { color: var(--gold); text-decoration: none; }
+    .inspiration-note {
+      font-family: var(--sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule-faint);
+      font-weight: 600;
+    }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.is-visible { opacity: 1; transform: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    @media (max-width: 768px) {
+      .masthead { flex-direction: column; align-items: flex-start; }
+      .nav-links { gap: 1.25rem; flex-wrap: wrap; }
+      .bento { grid-template-columns: 1fr; }
+      .bento-card--wide,
+      .bento-card--tall { grid-column: span 1; grid-row: span 1; }
+      .article blockquote { padding: 1.5rem 1.25rem; }
+      .btn { width: 100%; max-width: 320px; }
+      body::before { background-size: 220px 220px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <div class="page">
+
+      <header class="masthead">
+        <a class="monogram" href="index.html">
+          <svg class="monogram-mark" viewBox="0 0 600 600" fill="none">
+            <defs>
+              <linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#8a6d2f"/><stop offset="100%" stop-color="#6b521f"/>
+              </linearGradient>
+              <radialGradient id="bg3" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#faf6ee"/><stop offset="100%" stop-color="#f4efe6"/>
+              </radialGradient>
+            </defs>
+            <circle cx="300" cy="300" r="290" fill="url(#bg3)" stroke="#8a6d2f" stroke-width="1.5" stroke-opacity="0.3"/>
+            <path d="M170 240 Q300 90 430 240" fill="none" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M300 135 L310 190 L365 200 L310 210 L300 265 L290 210 L235 200 L290 190 Z" fill="url(#g3)"/>
+            <text x="140" y="370" font-family="'Times New Roman',serif" font-size="180" fill="#1a1712">L</text>
+            <text x="235" y="370" font-family="'Times New Roman',serif" font-size="180" fill="#8a6d2f" font-style="italic">C</text>
+            <text x="365" y="370" font-family="'Times New Roman',serif" font-size="180" fill="#1a1712">K</text>
+            <path d="M110 360 Q250 280 480 340 Q500 350 470 365" fill="none" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/>
+            <text x="300" y="445" text-anchor="middle" font-family="'Times New Roman',serif" font-size="38" fill="#1a1712" letter-spacing="12">PRODUCTIONS</text>
+            <text x="300" y="525" text-anchor="middle" font-family="'Times New Roman',serif" font-size="18" fill="#8a6d2f" letter-spacing="6">CREATE · SELL · SCALE</text>
+            <text x="300" y="565" text-anchor="middle" font-family="'Times New Roman',serif" font-size="22" fill="#8a6d2f" font-style="italic">Turning Ideas Into Digital Assets</text>
+          </svg>
+          <span class="monogram-word">
+            <span class="name">LCK</span>
+            <span class="est">Productions · MMXXV</span>
+          </span>
+        </a>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="collection.html" class="active">Collection</a></li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- BLOG HERO -->
+      <section class="blog-hero">
+        <p class="kicker reveal">The Collection · The LCK Journal</p>
+        <h1 class="reveal">Tools made to be <em>used.</em></h1>
+        <p class="standfirst reveal">Every product is designed for real life — not just a download. No hype. No guilt. Just practical tools for people who want to grow.</p>
+        <p class="byline reveal">Faith & Discipline · Landing Pages & Web Presence</p>
+      </section>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <!-- ARTICLE BODY -->
+      <article class="article reveal">
+
+        <p>We make two families of digital tools. One family helps you build the habits that support your faith. The other helps ministries, creators, and small businesses look as intentional online as they are in purpose. Both are held to the same standard: <strong>made to be used, not just downloaded.</strong></p>
+
+        <p>This page is a catalogue — but it is also an essay. Because a tool is only as good as the problem it solves. So we have organized the collection around the two questions we ask before making anything: <em>does this help someone keep a small promise on a hard morning?</em> and <em>does this look as intentional as the message it carries?</em></p>
+
+        <h2>Faith & <em>Discipline</em> Tools</h2>
+
+        <p>These are the tools for the person who is tired of starting over. The person who wants a system they can trust enough to follow on the days they don't feel like it. Each one is designed to be printed, written in, carried, and returned to — not admired once and forgotten.</p>
+
+        <div class="bento">
+          <div class="bento-card bento-card--wide bento-card--gold">
+            <div>
+              <div class="label">Best Seller</div>
+              <h3>Prayer Journals & Scripture Planners</h3>
+              <p>Structured daily devotion with room to write, reflect, and track. Built for consistency, not perfection.</p>
+            </div>
+            <div class="meta"><span>Digital · PDF</span><span>Enroll →</span></div>
+          </div>
+
+          <div class="bento-card bento-card--tall">
+            <div>
+              <div class="label">Routines</div>
+              <h3>Habit Trackers & Discipline Planners</h3>
+              <p>Systems for building routines that stick. Designed for the days you don't feel like it — because those are the days that matter most.</p>
+            </div>
+            <div class="meta"><span>Digital · PDF</span><span>Download →</span></div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="label">Study</div>
+              <h3>Bible Study Guides & Workbooks</h3>
+              <p>Focused, practical, and designed for real use.</p>
+            </div>
+            <div class="meta"><span>Digital · PDF</span><span>Read →</span></div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="label">Reflection</div>
+              <h3>Gratitude & Reflection Prompts</h3>
+              <p>Short daily prompts that keep you grounded.</p>
+            </div>
+            <div class="meta"><span>Digital · PDF</span><span>Access →</span></div>
+          </div>
+
+          <div class="bento-card bento-card--wide bento-card--dark">
+            <div>
+              <div class="label">Planning</div>
+              <h3>Goal-Setting Templates with a Faith Foundation</h3>
+              <p>Purpose-driven planning that starts with God, not just ambition. If it matters, it gets a time block.</p>
+            </div>
+            <div class="meta"><span>Digital · PDF + Notion</span><span>Deploy →</span></div>
+          </div>
+        </div>
+
+        <h3>Why these tools exist</h3>
+
+        <p>Faith without routine is just a feeling — and routine without faith is just a grind. These tools sit at the intersection. A prayer journal is not magic. A habit tracker is not a guarantee. But they are <strong>structures that make room for the work God is already doing</strong>, and that is enough.</p>
+
+        <blockquote>
+          <p>"Small daily reps — in prayer, in purpose, in practice — compound."</p>
+          <cite>— LCK Productions</cite>
+        </blockquote>
+
+        <h2>Landing Pages & <em>Web Presence</em></h2>
+
+        <p>The second family of tools is for ministries, creators, and small businesses that need a complete online home — one that reflects their values without looking generic. Clean, intentional, and built to convert without the hype.</p>
+
+        <div class="bento">
+          <div class="bento-card bento-card--wide">
+            <div>
+              <div class="label">Single Page</div>
+              <h3>Landing Pages</h3>
+              <p>Single-page designs built to convert — for product launches, ministry campaigns, or personal brands.</p>
+            </div>
+            <div class="meta"><span>Digital · HTML/CSS</span><span>Launch →</span></div>
+          </div>
+
+          <div class="bento-card bento-card--tall bento-card--gold">
+            <div>
+              <div class="label">Complete Home</div>
+              <h3>Multi-Page Landing Pages</h3>
+              <p>Full site structures for churches, ministries, creators, and small businesses that need a complete online home.</p>
+            </div>
+            <div class="meta"><span>Digital · HTML/CSS</span><span>Build →</span></div>
+          </div>
+
+          <div class="bento-card">
+            <div>
+              <div class="label">Templates</div>
+              <h3>Faith-Inspired Web Templates</h3>
+              <p>Clean, intentional designs that reflect your values without looking generic.</p>
+            </div>
+            <div class="meta"><span>Digital · HTML/CSS</span><span>Customize →</span></div>
+          </div>
+        </div>
+
+        <h3>Why web presence matters</h3>
+
+        <p>Your website is the first impression of your ministry, your business, or your calling. If it looks generic, people assume the message is generic too. We build pages that look as intentional as the work they represent — because <strong>your online presence should match your purpose.</strong></p>
+
+        <h2>How to <em>acquire</em></h2>
+
+        <p>We respect your time. Our acquisition process is designed to be entirely frictionless.</p>
+
+        <ul>
+          <li><strong>Select</strong> — identify the assets that will elevate your current project.</li>
+          <li><strong>Checkout</strong> — secure, immediate payment processing via Gumroad.</li>
+          <li><strong>Download</strong> — files are delivered to your inbox and dashboard instantly.</li>
+          <li><strong>Create</strong> — deploy your new tools and watch your workflow transform.</li>
+        </ul>
+
+        <div class="callout">
+          <p>"We won't sell you hype. We'll give you tools that help you keep the promise you made to God and to yourself."</p>
+        </div>
+
+        <h2>What you won't <em>find</em> here</h2>
+
+        <p>No fake urgency. No bloated bundles you'll never open. No guilt-driven marketing. No "buy now or miss out" countdowns. We believe that trust is built in the quiet consistency of delivering what we promised — not in the noise of a launch.</p>
+
+        <p>When you buy from LCK Productions, you get a digital object that does what it says, a clear license for how you can use it, and the assurance that it was made by someone who believes the same things you do about faith, work, and the small daily reps that compound.</p>
+
+        <div class="inline-cta">
+          <div class="label">Browse on Gumroad</div>
+          <h3>Every product is made to be used, not just downloaded.</h3>
+          <a class="btn" href="https://gumroad.com/lckproductions" target="_blank" rel="noopener">Browse All Products →</a>
+        </div>
+
+        <div class="inline-cta">
+          <div class="label">Learn the Story</div>
+          <h3>What we believe, what we make, and who we serve.</h3>
+          <a class="btn" href="about.html">Read About Us →</a>
+        </div>
+
+        <div class="inline-cta">
+          <div class="label">Return Home</div>
+          <h3>Read the Homepage essay on faith, discipline, and practical tools.</h3>
+          <a class="btn" href="index.html">Return Home →</a>
+        </div>
+
+      </article>
+
+      <div class="hairline-center reveal"><span class="diamond"></span></div>
+
+      <footer>
+        <p class="footer-word">LCK Productions</p>
+        <p class="footer-tag">Maison of Digital Objects · MMXXV</p>
+        <p>© 2025 LCK Productions · <a href="https://gumroad.com/lckproductions" target="_blank" rel="noopener">gumroad.com/lckproductions</a></p>
+        <p>Digital objects only — instant download, no shipping.</p>
+        <p class="inspiration-note">Inspired by the Lord Jesus Christ</p>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var items = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach(function (el) { el.classList.add('is-visible'); });
+      } else {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+        items.forEach(function (el) { io.observe(el); });
+      }
+    })();
+  </script>
+</body>
+</html>
