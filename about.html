@@ -516,14 +516,132 @@
       .reveal { opacity: 1; transform: none; transition: none; }
     }
 
+    /* MOBILE RESPONSIVE ADJUSTMENTS */
     @media (max-width: 768px) {
-      .masthead { flex-direction: column; align-items: flex-start; }
-      .nav-links { gap: 1.25rem; flex-wrap: wrap; }
-      .bento { grid-template-columns: 1fr; }
+      body { font-size: 16px; }
+
+      .masthead { 
+        flex-direction: column; 
+        align-items: flex-start; 
+        gap: 1.25rem;
+        padding: 1.5rem 0 1.25rem;
+      }
+      .nav-links { 
+        gap: 1.25rem; 
+        flex-wrap: wrap; 
+        width: 100%;
+      }
+      .nav-links a { font-size: 0.65rem; }
+
+      .blog-hero { 
+        padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2rem);
+      }
+      .blog-hero h1 { 
+        font-size: clamp(2.25rem, 8vw, 3.5rem); 
+        max-width: 20ch;
+      }
+      .blog-hero .standfirst { 
+        font-size: clamp(1rem, 3.5vw, 1.25rem); 
+        max-width: 48ch;
+      }
+      .blog-hero .kicker { font-size: 0.6rem; letter-spacing: 0.35em; }
+
+      .hairline-center { margin: 2rem 0; }
+
+      .article { padding: 0 0.25rem; }
+      .article p { 
+        font-size: 1rem; 
+        line-height: 1.85; 
+        margin-bottom: 1.5rem;
+      }
+      .article h2 { 
+        font-size: clamp(1.75rem, 5vw, 2.25rem); 
+        margin: 2.75rem 0 1rem;
+      }
+      .article h3 { 
+        font-size: 1.35rem; 
+        margin: 2rem 0 0.6rem;
+      }
+      .article blockquote { 
+        padding: 1.5rem 1.25rem; 
+        margin: 2rem 0;
+        border-radius: 0 1rem 1rem 0;
+      }
+      .article blockquote p { font-size: 1.15rem; }
+      .article ul li { font-size: 1rem; padding-left: 1.5rem; }
+
+      .bento { 
+        grid-template-columns: 1fr; 
+        gap: 1rem;
+        margin: 2.5rem 0;
+      }
+      .bento-card { 
+        padding: 1.75rem; 
+        border-radius: 1.25rem;
+        min-height: 120px;
+      }
       .bento-card--wide { grid-column: span 1; }
-      .article blockquote { padding: 1.5rem 1.25rem; }
-      .btn { width: 100%; max-width: 320px; }
+      .bento-card p { font-size: 1.15rem; }
+      .bento-card .num { font-size: 1.4rem; }
+
+      .category-grid { 
+        grid-template-columns: 1fr; 
+        gap: 1.25rem;
+        margin: 1.5rem 0 2.5rem;
+      }
+      .category { 
+        padding: 1.75rem 1.5rem; 
+        border-radius: 1.25rem;
+      }
+      .category h3 { font-size: 1.35rem; }
+      .category li { font-size: 0.9rem; }
+
+      .callout { 
+        padding: 2rem 1.5rem; 
+        margin: 2rem 0;
+        border-radius: 1.25rem;
+      }
+      .callout p { font-size: 1.15rem; }
+
+      .inline-cta { 
+        padding: 2rem 1.5rem; 
+        margin: 2.5rem 0;
+        border-radius: 1.25rem;
+      }
+      .inline-cta h3 { font-size: 1.35rem; }
+      .btn { 
+        width: 100%; 
+        max-width: 320px; 
+        padding: 1rem 1.5rem;
+        font-size: 0.7rem;
+      }
+
+      footer { 
+        margin-top: 3rem; 
+        padding: 2.5rem 0; 
+      }
+      .footer-word { font-size: 1.1rem; }
+      footer p { font-size: 0.75rem; }
+
       body::before { background-size: 200px 200px; }
+    }
+
+    @media (max-width: 480px) {
+      .blog-hero h1 { font-size: 2rem; }
+      .article p { font-size: 0.95rem; }
+      .article h2 { font-size: 1.65rem; }
+      .article blockquote { padding: 1.25rem 1rem; }
+      .article blockquote p { font-size: 1.05rem; }
+      .bento-card { padding: 1.5rem; }
+      .bento-card p { font-size: 1.05rem; }
+      .category { padding: 1.5rem 1.25rem; }
+      .category h3 { font-size: 1.25rem; }
+      .callout { padding: 1.75rem 1.25rem; }
+      .callout p { font-size: 1.05rem; }
+      .inline-cta { padding: 1.75rem 1.25rem; }
+      .inline-cta h3 { font-size: 1.25rem; }
+      .monogram-mark { width: 36px; height: 36px; }
+      .monogram-word .name { font-size: 0.95rem; }
     }
   </style>
 </head>
